@@ -784,3 +784,7 @@ View,查看
 You do not have permission to read Supplier Quotations.,您无权阅读供应商报价单。
 You do not have permission to submit Supplier Quotations.,您无权提交供应商报价单。
 You do not have permission to write {0}.,没有写入 {0} 的权限。
+Basic Information,基础信息,Item Quick Entry
+Stock Valuation,库存计价,Item Quick Entry
+Additional Information,补充信息,Item Quick Entry
+Field Settings,字段设置,Item Quick Entry

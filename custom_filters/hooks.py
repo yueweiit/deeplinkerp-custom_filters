@@ -42,6 +42,7 @@ app_include_js = [
 	"/assets/custom_filters/js/list_horizontal_scroll.js?v=2026.09.18.1",
 	"/assets/custom_filters/js/info_card_i18n.js",
 	"/assets/custom_filters/js/warehouse_query.js",
+	"/assets/custom_filters/js/item_quick_entry.js?v=2026.11.30.1",
 ]
 
 # include js, css files in header of web template
@@ -127,7 +128,7 @@ after_request = ["custom_filters.overrides.oauth.scrub_sensitive_oauth_request_l
 # ------------
 
 # before_install = "custom_filters.install.before_install"
-# after_install = "custom_filters.install.after_install"
+after_install = "custom_filters.item_quick_entry.after_install"
 
 # Migration
 # ------------
