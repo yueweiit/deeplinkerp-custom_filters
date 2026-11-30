@@ -1,0 +1,16 @@
+{
+ "doctype": "DocType",
+ "name": "Item Entry Request",
+ "module": "Custom Filters",
+ "engine": "InnoDB",
+ "autoname": "prompt",
+ "allow_rename": 0,
+ "field_order": ["request_hash", "item_name"],
+ "fields": [
+  {"fieldname": "request_hash", "fieldtype": "Data", "label": "Request Hash", "length": 64, "reqd": 1, "read_only": 1},
+  {"fieldname": "item_name", "fieldtype": "Data", "label": "Created Item", "read_only": 1}
+ ],
+ "permissions": [{"role": "System Manager", "read": 1}],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

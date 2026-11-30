@@ -116,3 +116,41 @@ Basic Information,Basic Information,Item Quick Entry
 Stock Valuation,Stock Valuation,Item Quick Entry
 Additional Information,Additional Information,Item Quick Entry
 Field Settings,Field Settings,Item Quick Entry
+Save and Continue,Save and Continue,Item Quick Entry
+Bulk Add Items,Bulk Add Items,Item Quick Entry
+Defaults for New Rows,Defaults for New Rows,Item Quick Entry
+Save Pending Rows,Save Pending Rows,Item Quick Entry
+Back,Back,Item Quick Entry
+Add Row,Add Row,Item Quick Entry
+Duplicate Selected Rows,Duplicate Selected Rows,Item Quick Entry
+Delete Selected Rows,Delete Selected Rows,Item Quick Entry
+Apply Defaults to Empty Cells,Apply Defaults to Empty Cells,Item Quick Entry
+Row,Row,Item Quick Entry
+Save Result,Save Result,Item Quick Entry
+Select Row,Select Row,Item Quick Entry
+Pending,Pending,Item Quick Entry
+Saving,Saving,Item Quick Entry
+Saved,Saved,Item Quick Entry
+Failed,Failed,Item Quick Entry
+Unconfirmed,Unconfirmed,Item Quick Entry
+Blocked,Blocked,Item Quick Entry
+Save result is unconfirmed. Retry to confirm without creating a duplicate.,Save result is unconfirmed. Retry to confirm without creating a duplicate.,Item Quick Entry
+Item {0} saved. Continue entering the next item.,Item {0} saved. Continue entering the next item.,Item Quick Entry
+One item per row. Paste Excel cells without headers. Saved rows are locked. Up to {0} rows.,One item per row. Paste Excel cells without headers. Saved rows are locked. Up to {0} rows.,Item Quick Entry
+A batch can contain at most {0} rows.,A batch can contain at most {0} rows.,Item Quick Entry
+Pasted data exceeds the available columns or the {0}-row limit.,Pasted data exceeds the available columns or the {0}-row limit.,Item Quick Entry
+Pasted data overlaps saved or unconfirmed rows.,Pasted data overlaps saved or unconfirmed rows.,Item Quick Entry
+{0} rows; {1} saved; {2} failed; {3} unconfirmed.,{0} rows; {1} saved; {2} failed; {3} unconfirmed.,Item Quick Entry
+Item code is repeated within this batch.,Item code is repeated within this batch.,Item Quick Entry
+There are unsaved or unconfirmed rows. Close this batch?,There are unsaved or unconfirmed rows. Close this batch?,Item Quick Entry
+Invalid item entry values.,Invalid item entry values.,
+Item entry accepts scalar field values only.,Item entry accepts scalar field values only.,
+Item entry values are too large.,Item entry values are too large.,
+This save request was already used for different values.,This save request was already used for different values.,
+The saved item no longer exists. This request cannot be repeated.,The saved item no longer exists. This request cannot be repeated.,
+Invalid item entry request identifier.,Invalid item entry request identifier.,
+Some fields are no longer available for item quick entry. Refresh the page.,Some fields are no longer available for item quick entry. Refresh the page.,
+Item Entry Request,Item Entry Request,
+Request Hash,Request Hash,
+Created Item,Created Item,
+Item could not be saved.,Item could not be saved.,

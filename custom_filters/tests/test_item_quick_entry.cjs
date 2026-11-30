@@ -172,9 +172,11 @@ test("dialog is wide and authorized settings open separately without changing th
 	form.render_dialog();
 	assert.equal(form.size, "extra-large");
 	assert.equal(form.native_rendered, true);
-	assert.equal(actions.length, 1);
-	assert.equal(actions[0].label, "Field Settings");
-	actions[0].action();
+	assert.deepEqual(
+		actions.map((action) => action.label),
+		["Save and Continue", "Bulk Add Items", "Field Settings"]
+	);
+	actions.find((action) => action.label === "Field Settings").action();
 	assert.equal(
 		opened[0][0],
 		"/desk/customize-form/Customize%20Form?doc_type=Item"
@@ -187,7 +189,10 @@ test("dialog is wide and authorized settings open separately without changing th
 test("users without customization permissions have no settings action", () => {
 	const { form, actions } = fixture([field("item_code", { reqd: 1 })], false);
 	form.render_dialog();
-	assert.equal(actions.length, 0);
+	assert.equal(
+		actions.some((action) => action.label === "Field Settings"),
+		false
+	);
 });
 
 test("native saves and callbacks are inherited and script registration is idempotent", () => {
@@ -245,6 +250,27 @@ for (const language of ["zh", "en", "es"]) {
 			keys.slice(0, 3).map((key) => messages[key])
 		);
 		form.render_dialog();
-		assert.equal(actions[0].label, messages["Field Settings"]);
+		assert.ok(
+			actions.some(
+				(action) => action.label === messages["Field Settings"]
+			)
+		);
+	});
+}
+
+for (const mode of ["link", "callback", "skip_insert", "existing"]) {
+	test(`multiple creation actions stay out of ${mode} entry`, () => {
+		const { form, actions, context } = fixture([
+			field("item_code", { reqd: 1 }),
+		]);
+		if (mode === "link") context.frappe._from_link = {};
+		if (mode === "callback") form.after_insert = () => {};
+		if (mode === "skip_insert") form.skip_insert = true;
+		if (mode === "existing") form.doc.__islocal = 0;
+		form.render_dialog();
+		assert.deepEqual(
+			actions.map((action) => action.label),
+			["Field Settings"]
+		);
 	});
 }

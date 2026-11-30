@@ -234,3 +234,41 @@ Basic Information,Información básica,Item Quick Entry
 Stock Valuation,Valoración de inventario,Item Quick Entry
 Additional Information,Información adicional,Item Quick Entry
 Field Settings,Configuración de campos,Item Quick Entry
+Save and Continue,Guardar y continuar,Item Quick Entry
+Bulk Add Items,Añadir artículos en lote,Item Quick Entry
+Defaults for New Rows,Valores predeterminados para filas nuevas,Item Quick Entry
+Save Pending Rows,Guardar filas pendientes,Item Quick Entry
+Back,Volver,Item Quick Entry
+Add Row,Añadir fila,Item Quick Entry
+Duplicate Selected Rows,Duplicar filas seleccionadas,Item Quick Entry
+Delete Selected Rows,Eliminar filas seleccionadas,Item Quick Entry
+Apply Defaults to Empty Cells,Aplicar valores predeterminados a celdas vacías,Item Quick Entry
+Row,Fila,Item Quick Entry
+Save Result,Resultado del guardado,Item Quick Entry
+Select Row,Seleccionar fila,Item Quick Entry
+Pending,Pendiente,Item Quick Entry
+Saving,Guardando,Item Quick Entry
+Saved,Guardado,Item Quick Entry
+Failed,Error,Item Quick Entry
+Unconfirmed,Sin confirmar,Item Quick Entry
+Blocked,Requiere atención,Item Quick Entry
+Save result is unconfirmed. Retry to confirm without creating a duplicate.,El resultado del guardado no está confirmado. Vuelve a intentarlo para confirmarlo sin crear duplicados.,Item Quick Entry
+Item {0} saved. Continue entering the next item.,Se guardó el artículo {0}. Continúa con el siguiente.,Item Quick Entry
+One item per row. Paste Excel cells without headers. Saved rows are locked. Up to {0} rows.,Un artículo por fila. Pega celdas de Excel sin encabezados. Las filas guardadas se bloquean. Máximo {0} filas.,Item Quick Entry
+A batch can contain at most {0} rows.,Cada lote puede contener un máximo de {0} filas.,Item Quick Entry
+Pasted data exceeds the available columns or the {0}-row limit.,Los datos pegados superan las columnas disponibles o el límite de {0} filas.,Item Quick Entry
+Pasted data overlaps saved or unconfirmed rows.,El rango pegado incluye filas guardadas o sin confirmar. Elige otra posición.,Item Quick Entry
+{0} rows; {1} saved; {2} failed; {3} unconfirmed.,{0} filas; {1} guardadas; {2} con error; {3} sin confirmar.,Item Quick Entry
+Item code is repeated within this batch.,El código de artículo se repite en este lote. Corrígelo y vuelve a intentarlo.,Item Quick Entry
+There are unsaved or unconfirmed rows. Close this batch?,Hay filas sin guardar o sin confirmar. ¿Quieres cerrar este lote?,Item Quick Entry
+Invalid item entry values.,Los valores del artículo no son válidos.,
+Item entry accepts scalar field values only.,La entrada de artículos no admite objetos anidados ni tablas secundarias.,
+Item entry values are too large.,Los datos del artículo son demasiado extensos.,
+This save request was already used for different values.,Esta solicitud de guardado ya se usó con otros valores. Revisa el resultado.,
+The saved item no longer exists. This request cannot be repeated.,El artículo guardado ya no existe. No se puede repetir esta solicitud.,
+Invalid item entry request identifier.,El identificador de la solicitud de entrada de artículos no es válido.,
+Some fields are no longer available for item quick entry. Refresh the page.,Algunos campos ya no están disponibles en la entrada rápida. Actualiza la página e inténtalo de nuevo.,
+Item Entry Request,Solicitud de creación de artículo,
+Request Hash,Hash de la solicitud,
+Created Item,Artículo creado,
+Item could not be saved.,No se pudo guardar el artículo.,

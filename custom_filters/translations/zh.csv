@@ -788,3 +788,41 @@ Basic Information,基础信息,Item Quick Entry
 Stock Valuation,库存计价,Item Quick Entry
 Additional Information,补充信息,Item Quick Entry
 Field Settings,字段设置,Item Quick Entry
+Save and Continue,保存并继续,Item Quick Entry
+Bulk Add Items,批量新增物料,Item Quick Entry
+Defaults for New Rows,新增行默认值,Item Quick Entry
+Save Pending Rows,保存待处理行,Item Quick Entry
+Back,返回,Item Quick Entry
+Add Row,新增行,Item Quick Entry
+Duplicate Selected Rows,复制选中行,Item Quick Entry
+Delete Selected Rows,删除选中行,Item Quick Entry
+Apply Defaults to Empty Cells,默认值填入空白单元格,Item Quick Entry
+Row,行号,Item Quick Entry
+Save Result,保存结果,Item Quick Entry
+Select Row,选择行,Item Quick Entry
+Pending,待保存,Item Quick Entry
+Saving,保存中,Item Quick Entry
+Saved,已保存,Item Quick Entry
+Failed,失败,Item Quick Entry
+Unconfirmed,待确认,Item Quick Entry
+Blocked,需处理,Item Quick Entry
+Save result is unconfirmed. Retry to confirm without creating a duplicate.,保存结果尚未确认。请重试确认，系统会避免重复创建。,Item Quick Entry
+Item {0} saved. Continue entering the next item.,物料 {0} 已保存，请继续录入下一条。,Item Quick Entry
+One item per row. Paste Excel cells without headers. Saved rows are locked. Up to {0} rows.,每行一条物料，可粘贴不含表头的 Excel 单元格。已保存行锁定，最多 {0} 行。,Item Quick Entry
+A batch can contain at most {0} rows.,每批最多 {0} 行。,Item Quick Entry
+Pasted data exceeds the available columns or the {0}-row limit.,粘贴数据超出可用列数或 {0} 行限制。,Item Quick Entry
+Pasted data overlaps saved or unconfirmed rows.,粘贴范围包含已保存或待确认的行，请选择其他位置。,Item Quick Entry
+{0} rows; {1} saved; {2} failed; {3} unconfirmed.,共 {0} 行，已保存 {1} 行，失败 {2} 行，待确认 {3} 行。,Item Quick Entry
+Item code is repeated within this batch.,本批次内物料号重复，请修改后重试。,Item Quick Entry
+There are unsaved or unconfirmed rows. Close this batch?,仍有未保存或待确认的行，确定关闭本批次吗？,Item Quick Entry
+Invalid item entry values.,物料录入值无效。,
+Item entry accepts scalar field values only.,物料录入不接受嵌套对象或子表数据。,
+Item entry values are too large.,物料录入内容过长。,
+This save request was already used for different values.,该保存请求已用于其他内容，请核对保存结果。,
+The saved item no longer exists. This request cannot be repeated.,已保存的物料已不存在，不能重复执行该请求。,
+Invalid item entry request identifier.,物料录入请求标识无效。,
+Some fields are no longer available for item quick entry. Refresh the page.,部分字段已不允许快速录入，请刷新页面后重试。,
+Item Entry Request,物料新增请求记录,
+Request Hash,请求摘要,
+Created Item,已创建物料,
+Item could not be saved.,物料未能保存，请检查填写内容。,

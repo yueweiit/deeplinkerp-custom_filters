@@ -31,6 +31,7 @@ app_include_css = [
 	"/assets/custom_filters/css/grid_column_resize.css?v=2026.09.30.1",
 	"/assets/custom_filters/css/list_column_resize.css?v=2026.09.30.1",
 	"/assets/custom_filters/css/list_horizontal_scroll.css?v=2026.09.18.1",
+	"/assets/custom_filters/css/item_entry.css?v=2026.11.30.1",
 ]
 app_include_js = [
 	"/assets/custom_filters/js/naming_series_i18n.js",
@@ -42,7 +43,8 @@ app_include_js = [
 	"/assets/custom_filters/js/list_horizontal_scroll.js?v=2026.09.18.1",
 	"/assets/custom_filters/js/info_card_i18n.js",
 	"/assets/custom_filters/js/warehouse_query.js",
-	"/assets/custom_filters/js/item_quick_entry.js?v=2026.11.30.1",
+	"/assets/custom_filters/js/item_entry_tools.js?v=2026.11.30.3",
+	"/assets/custom_filters/js/item_quick_entry.js?v=2026.11.30.3",
 ]
 
 # include js, css files in header of web template

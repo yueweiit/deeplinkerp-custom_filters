@@ -1,0 +1,54 @@
+.cf-item-bulk .modal-dialog {
+	width: calc(100vw - 32px);
+	max-width: 1600px;
+}
+.cf-item-bulk-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+.cf-item-bulk-scroll {
+	max-height: 55vh;
+	overflow: auto;
+}
+.cf-item-bulk-table {
+	width: max-content;
+	min-width: 100%;
+	margin: 0;
+}
+.cf-item-bulk-table th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--subtle-fg);
+}
+.cf-item-bulk-table th,
+.cf-item-bulk-table td {
+	min-width: 180px;
+	vertical-align: top;
+}
+.cf-item-bulk-table th:first-child,
+.cf-item-bulk-table td:first-child {
+	min-width: 64px;
+}
+.cf-item-bulk-table td:first-child span {
+	margin-inline-start: 8px;
+}
+.cf-item-bulk-table .cf-item-bulk-result {
+	min-width: 250px;
+	max-width: 320px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.cf-item-bulk-table .frappe-control {
+	margin: 0;
+}
+.cf-item-bulk-table [data-save-status="failed"] .cf-item-bulk-result,
+.cf-item-bulk-table [data-save-status="blocked"] .cf-item-bulk-result {
+	color: var(--text-red);
+}
+.cf-item-bulk-table [data-save-status="saved"] .cf-item-bulk-result {
+	color: var(--text-green);
+}
