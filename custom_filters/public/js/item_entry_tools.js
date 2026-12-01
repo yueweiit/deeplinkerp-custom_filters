@@ -139,28 +139,11 @@
 			this.rows = [];
 			this.busy = false;
 			this.filling = false;
-			const common = this.fields.filter((field) => common_names.includes(field.fieldname));
 			this.dialog = new frappe.ui.Dialog({
 				title: t("Bulk Add Items"),
 				size: "extra-large",
 				static: true,
-				fields: [
-					{ fieldtype: "Section Break", label: t("Defaults for New Rows") },
-					...common.flatMap((field, index) => [
-						...(index ? [{ fieldtype: "Column Break" }] : []),
-						{
-							...field,
-							fieldname: `common_${field.fieldname}`,
-							reqd: 0,
-							default: entry.get_value(field.fieldname),
-							depends_on: null,
-							mandatory_depends_on: null,
-							read_only_depends_on: null,
-						},
-					]),
-					{ fieldtype: "Section Break" },
-					{ fieldtype: "HTML", fieldname: "item_rows" },
-				],
+				fields: [{ fieldtype: "HTML", fieldname: "item_rows" }],
 				primary_action_label: t("Save Pending Rows"),
 				primary_action: () => this.save(),
 				secondary_action_label: t("Back"),
@@ -198,7 +181,6 @@
 				["Add Row", () => this.add_row()],
 				["Duplicate Selected Rows", () => this.duplicate_selected()],
 				["Delete Selected Rows", () => this.delete_selected()],
-				["Apply Defaults to Empty Cells", () => this.apply_defaults()],
 			])
 				$('<button type="button" class="btn btn-default btn-sm"></button>')
 					.text(t(label))
@@ -263,7 +245,7 @@
 		defaults() {
 			return Object.fromEntries(
 				common_names
-					.map((name) => [name, this.dialog.get_value(`common_${name}`)])
+					.map((name) => [name, this.entry.get_value(name)])
 					.filter(([, value]) => value !== undefined && value !== null && value !== "")
 			);
 		}
@@ -297,6 +279,8 @@
 					.appendTo(row.element);
 				const control = frappe.ui.form.make_control({
 					parent: cell,
+					// Native name checks read the control's type, not doc.doctype.
+					doctype: row.doc.doctype,
 					doc: row.doc,
 					render_input: true,
 					only_input: true,
@@ -403,25 +387,6 @@
 			}
 		}
 
-		async apply_defaults() {
-			if (this.busy || this.filling) return;
-			const rows = this.rows.filter((row) => !locked(row));
-			const defaults = Object.entries(this.defaults());
-			const snapshots = new Map(rows.map((row) => [row, this.values(row)]));
-			await this.fill_rows(async () => {
-				for (const row of rows) {
-					row.initializing = true;
-					try {
-						for (const [name, value] of defaults) {
-							if (!snapshots.get(row)[name]) await row.group.set_value(name, value);
-						}
-					} finally {
-						row.initializing = false;
-					}
-				}
-			});
-		}
-
 		async paste(event) {
 			const text = event.originalEvent?.clipboardData?.getData("text/plain");
 			if (!text || (!text.includes("\t") && !text.includes("\n"))) return;
@@ -493,9 +458,6 @@
 			this.root.find(".cf-item-bulk-toolbar button").prop("disabled", working);
 			this.dialog.footer.find("button").prop("disabled", working);
 			this.dialog.get_close_btn().prop("disabled", working);
-			for (const name of common_names) {
-				this.dialog.fields_dict?.[`common_${name}`]?.$input?.prop("disabled", working);
-			}
 			this.summary.text(
 				t("{0} rows; {1} saved; {2} failed; {3} unconfirmed.", [
 					this.rows.length,

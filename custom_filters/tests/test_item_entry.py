@@ -172,8 +172,8 @@ class TestItemEntry(unittest.TestCase):
 		root = Path(__file__).resolve().parents[1]
 		tools = (root / "public/js/item_entry_tools.js").read_text()
 		front = set(re.findall(r'\bt\(\s*"([^"\n]+)"', tools))
-		front.update(["Add Row", "Duplicate Selected Rows", "Delete Selected Rows", "Apply Defaults to Empty Cells",
-			"Pending", "Saving", "Saved", "Failed", "Unconfirmed", "Blocked", "Save and Continue"])
+		front.update(re.findall(r'\[\s*"([^"\n]+)"\s*,\s*\(\)\s*=>', tools))
+		front.update(["Pending", "Saving", "Saved", "Failed", "Unconfirmed", "Blocked", "Save and Continue"])
 		back = set(re.findall(r'_\("([^"\n]+)"', Path(item_entry.__file__).read_text()))
 		back.update(["Item Entry Request", "Request Hash", "Created Item"])
 		for language in ("en", "zh", "es"):

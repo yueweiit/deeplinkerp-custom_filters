@@ -790,13 +790,11 @@ Additional Information,补充信息,Item Quick Entry
 Field Settings,字段设置,Item Quick Entry
 Save and Continue,保存并继续,Item Quick Entry
 Bulk Add Items,批量新增物料,Item Quick Entry
-Defaults for New Rows,新增行默认值,Item Quick Entry
 Save Pending Rows,保存待处理行,Item Quick Entry
 Back,返回,Item Quick Entry
 Add Row,新增行,Item Quick Entry
 Duplicate Selected Rows,复制选中行,Item Quick Entry
 Delete Selected Rows,删除选中行,Item Quick Entry
-Apply Defaults to Empty Cells,默认值填入空白单元格,Item Quick Entry
 Row,行号,Item Quick Entry
 Save Result,保存结果,Item Quick Entry
 Select Row,选择行,Item Quick Entry

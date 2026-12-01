@@ -485,30 +485,24 @@ test("slow paste blocks save, deletion, copy, close and a second paste until all
 	assert.equal(row.status, "saved");
 });
 
-test("default filling blocks save and always releases its lock after validation failure", async () => {
-	const { api, calls } = fixture();
-	const row = {
-		status: "draft",
-		touched: true,
-		input: { item_code: "A", item_group: "" },
-	};
-	const view = batch(api, [row]);
-	view.defaults = () => ({ item_group: "New group" });
+test("paste blocks save and always releases its lock after validation failure", async () => {
+	const { api, calls, context } = fixture();
+	const view = paste_view(api, context, [{ status: "draft", touched: true }]);
+	const row = view.rows[0];
+	row.doc.item_code = "A";
+	view.values = (row) => ({ ...row.doc });
 	let finish;
-	row.group = {
-		set_value: () =>
-			new Promise((resolve, reject) => {
-				finish = reject;
-			}),
-	};
-	const fill = view.apply_defaults();
+	row.group.fields_dict.item_code.set_value = () =>
+		new Promise((resolve, reject) => {
+			finish = reject;
+		});
+	const fill = view.paste(clipboard_event("A\tName"));
 	assert.equal(view.filling, true);
 	await view.save();
 	assert.equal(calls.length, 0);
 	finish(new Error("Link validation failed"));
 	await assert.rejects(fill, /Link validation failed/);
 	assert.equal(view.filling, false);
-	assert.equal(row.initializing, false);
 	await view.save();
 	assert.equal(calls.length, 1);
 });

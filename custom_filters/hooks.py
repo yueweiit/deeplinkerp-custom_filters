@@ -43,7 +43,7 @@ app_include_js = [
 	"/assets/custom_filters/js/list_horizontal_scroll.js?v=2026.09.18.1",
 	"/assets/custom_filters/js/info_card_i18n.js",
 	"/assets/custom_filters/js/warehouse_query.js",
-	"/assets/custom_filters/js/item_entry_tools.js?v=2026.11.30.3",
+	"/assets/custom_filters/js/item_entry_tools.js?v=2026.11.30.5",
 	"/assets/custom_filters/js/item_quick_entry.js?v=2026.11.30.3",
 ]
 
