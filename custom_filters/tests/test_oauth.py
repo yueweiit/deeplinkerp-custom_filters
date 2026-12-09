@@ -5,6 +5,8 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
+from werkzeug.wrappers import Request
+
 from custom_filters.overrides import oauth
 
 
@@ -430,6 +432,66 @@ class TestEIMSOAuth(TestCase):
 
 
 class TestDingTalkOAuth(TestCase):
+	def test_home_login_button_starts_dingtalk_authorization_only_once(self):
+		for path, destination in (("/", None), ("/login/", "/desk/selling")):
+			with self.subTest(path=path):
+				providers = [{"name": "company-ding"}, {"name": "other", "auth_url": "other-url"}]
+				request = Request.from_values(path, query_string={"redirect-to": destination} if destination else {})
+				with patch.object(oauth.frappe, "local", SimpleNamespace(request=request)), patch.object(
+					oauth.frappe, "conf", {"dingtalk_social_login_key": "company-ding"}
+				):
+					oauth.update_website_context({"provider_logins": providers})
+				self.assertEqual(providers[0]["auth_url"], oauth._build_dingtalk_start_url(destination))
+				self.assertEqual(providers[1]["auth_url"], "other-url")
+
+	def test_dingtalk_guest_home_redirects_to_secure_start_without_rendering_login(self):
+		for ua in ("Mozilla/5.0 DingTalk/8.0", "Android AliApp(DingTalk/8.0)", "iPhone DingTalk"):
+			with self.subTest(ua=ua):
+				request = Request.from_values(
+					"/", headers={"User-Agent": ua}, query_string={"redirect-to": "/desk/selling"}
+				)
+				flags = SimpleNamespace()
+				with patch.object(oauth.frappe, "local", SimpleNamespace(request=request)), patch.object(
+					oauth.frappe, "session", SimpleNamespace(user="Guest")
+				), patch.object(oauth.frappe, "flags", flags), patch.object(oauth.frappe, "conf", {}):
+					with self.assertRaises(oauth.frappe.Redirect) as redirect:
+						oauth.update_website_context({"provider_logins": [{"name": "dingtalk"}]})
+				self.assertEqual(redirect.exception.http_status_code, 302)
+				self.assertEqual(flags.redirect_location, oauth._build_dingtalk_start_url("/desk/selling"))
+
+	def test_dingtalk_auto_entry_is_limited_to_guest_home_with_an_available_provider(self):
+		for path, method, user, provider in (
+			("/login", "GET", "Guest", "dingtalk"),
+			("/mobile/login", "GET", "Guest", "dingtalk"),
+			("/", "GET", "test@example.com", "dingtalk"),
+			("/", "POST", "Guest", "dingtalk"),
+			("/", "GET", "Guest", "other"),
+		):
+			with self.subTest(path=path, method=method, user=user, provider=provider):
+				request = Request.from_values(path, method=method, headers={"User-Agent": "DingTalk/8"})
+				flags = SimpleNamespace()
+				with patch.object(oauth.frappe, "local", SimpleNamespace(request=request)), patch.object(
+					oauth.frappe, "session", SimpleNamespace(user=user)
+				), patch.object(oauth.frappe, "flags", flags), patch.object(oauth.frappe, "conf", {}):
+					oauth.update_website_context({"provider_logins": [{"name": provider}]})
+				self.assertFalse(hasattr(flags, "redirect_location"))
+
+	def test_mobile_dingtalk_button_keeps_the_mobile_login_destination(self):
+		for destination in ("/mobile", "/mobile/tasks"):
+			with self.subTest(destination=destination):
+				provider = {"name": "dingtalk", "auth_url": "original"}
+				request = SimpleNamespace(path="/mobile/login", args={})
+				with patch.object(oauth, "frappe", local=SimpleNamespace(request=request), conf={}):
+					oauth.update_website_context({"provider_logins": [provider], "redirect_to": destination})
+				self.assertEqual(provider["auth_url"], oauth._build_dingtalk_start_url(destination))
+
+	def test_unrelated_pages_do_not_change_their_provider_links(self):
+		provider = {"name": "dingtalk", "auth_url": "original"}
+		request = SimpleNamespace(path="/help", args={})
+		with patch.object(oauth, "frappe", local=SimpleNamespace(request=request), conf={}):
+			oauth.update_website_context({"provider_logins": [provider]})
+		self.assertEqual(provider["auth_url"], "original")
+
 	def test_start_generates_server_state_and_dingtalk_authorization_url(self):
 		flow = SimpleNamespace(
 			client_id="ding-client",

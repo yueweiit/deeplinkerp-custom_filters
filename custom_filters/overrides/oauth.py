@@ -428,19 +428,36 @@ def login_via_dingtalk(
 
 
 def update_website_context(context):
-	"""Make the configured EIMS/DingTalk buttons enter secure custom flows."""
-	request_path = getattr(frappe.local.request, "path", "").rstrip("/")
-	if request_path != "/login":
+	"""Use the configured SSO flows and skip the login form inside DingTalk."""
+	providers = context.get("provider_logins")
+	if not providers:
+		return
+	request = getattr(frappe.local, "request", None)
+	path = getattr(request, "path", "")
+	if not path:
+		return
+	request_path = path.rstrip("/") or "/"
+	if request_path not in {"/", "/login", "/mobile/login"}:
 		return
 
-	redirect_to = frappe.local.request.args.get("redirect-to")
+	redirect_to = request.args.get("redirect-to")
+	if request_path == "/mobile/login":
+		redirect_to = context.get("redirect_to") or "/mobile"
 	eims_provider = _get_eims_provider()
 	dingtalk_provider = _get_dingtalk_provider()
-	for provider in context.get("provider_logins", []):
-		if provider.get("name") == eims_provider:
-			provider["auth_url"] = _build_start_url(redirect_to)
-		elif provider.get("name") == dingtalk_provider:
+	for provider in providers:
+		if provider.get("name") == dingtalk_provider:
 			provider["auth_url"] = _build_dingtalk_start_url(redirect_to)
+			if (
+				request_path == "/"
+				and request.method == "GET"
+				and "dingtalk" in request.headers.get("User-Agent", "").lower()
+				and frappe.session.user == "Guest"
+			):
+				frappe.flags.redirect_location = provider["auth_url"]
+				raise frappe.Redirect(302)
+		elif request_path == "/login" and provider.get("name") == eims_provider:
+			provider["auth_url"] = _build_start_url(redirect_to)
 
 
 def _decode_legacy_frappe_state(state):
