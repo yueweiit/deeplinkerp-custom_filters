@@ -362,11 +362,11 @@ class TestEIMSOAuth(TestCase):
 			oauth.login_via_eims("code", "state")
 
 		respond_as_web_page.assert_called_once_with(
-			"ERP 未绑定 EIMS 账号",
-			"当前 EIMS 账号未在 ERP 中绑定对应用户，请联系管理员配置 EIMS App User ID 后重试。",
+			oauth._("ERP 未绑定 EIMS 账号"),
+			oauth._("当前 EIMS 账号未在 ERP 中绑定对应用户，请联系管理员配置 EIMS App User ID 后重试。"),
 			http_status_code=403,
 			primary_action="/login",
-			primary_label="返回登录页",
+			primary_label=oauth._("返回登录页"),
 			fullpage=True,
 		)
 		log_error.assert_called_once()
@@ -436,7 +436,8 @@ class TestDingTalkOAuth(TestCase):
 		for path, destination in (("/", None), ("/login/", "/desk/selling")):
 			with self.subTest(path=path):
 				providers = [{"name": "company-ding"}, {"name": "other", "auth_url": "other-url"}]
-				request = Request.from_values(path, query_string={"redirect-to": destination} if destination else {})
+				query = {"redirect-to": destination} if destination else {}
+				request = Request.from_values(path, query_string=query)
 				with patch.object(oauth.frappe, "local", SimpleNamespace(request=request)), patch.object(
 					oauth.frappe, "conf", {"dingtalk_social_login_key": "company-ding"}
 				):
